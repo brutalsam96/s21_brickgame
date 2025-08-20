@@ -1,6 +1,11 @@
 #ifndef FSM_
 #define FSM_
 
+#include <stdbool.h>
+#include "constants.h"
+#include "tetromino.h"
+
+// User actions
 typedef enum {
   Start,
   Pause,
@@ -12,18 +17,28 @@ typedef enum {
   Action
 } UserAction_t;
 
-typedef struct {
-  int **field;
-  int **next;
-  int score;
-  int high_score;
-  int level;
-  int speed;
-  int pause;
-} GameInfo_t;
+// Game state (if needed)
+typedef enum {
+  STATE_MENU,
+  STATE_PLAYING,
+  STATE_PAUSE,
+  STATE_GAMEOVER,
+  STATE_EXIT
+} GameState_t;
 
-void userInput(UserAction_t action, bool hold);
+// Externs for global variables
+extern Shape_t current_shape;
+extern int score;
 
-GameInfo_t updateCurrentState();
+// Macros
+#define GET_RANDOM_SHAPE() (FIGURES[rand() % 7])
+
+// Function prototypes
+void manage_state(UserAction_t action);
+void rotate_shape(Shape_t *shape);
+void lock_tetromino();
+void spawn_new_tetromino();
+bool check_collision(Shape_t shape);
+int clear_full_lines();
 
 #endif
