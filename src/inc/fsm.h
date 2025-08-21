@@ -4,6 +4,10 @@
 #include <stdbool.h>
 #include "constants.h"
 #include "tetromino.h"
+#include <stdlib.h>
+#include <ncurses.h>
+#include <stdbool.h>
+
 
 // User actions
 typedef enum {
@@ -29,6 +33,7 @@ typedef enum {
 // Externs for global variables
 extern Shape_t current_shape;
 extern int score;
+extern GameState_t GAME_STATE;
 
 // Macros
 #define GET_RANDOM_SHAPE() (FIGURES[rand() % 7])
@@ -40,5 +45,6 @@ void lock_tetromino();
 void spawn_new_tetromino();
 bool check_collision(Shape_t shape);
 int clear_full_lines();
+void show_menu();
 
 #endif
