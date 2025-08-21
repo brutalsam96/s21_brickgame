@@ -45,6 +45,6 @@ void lock_tetromino();
 void spawn_new_tetromino();
 bool check_collision(Shape_t shape);
 int clear_full_lines();
-void show_menu();
+void menu_logic(int ch);
 
 #endif

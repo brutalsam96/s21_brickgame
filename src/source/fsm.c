@@ -94,27 +94,18 @@ void spawn_new_tetromino() {
     current_shape.y = 0;
 }
 
-void show_menu() {
-    clear();
-    mvprintw(5, 5, "Tetris");
-    mvprintw(7, 5, "Press ENTER to Play");
-    mvprintw(8, 5, "Press Q to Exit");
-    refresh();
-    int ch;
-    while (1) {
-        ch = getch();
-        if (ch == '\n' || ch == KEY_ENTER) {
-            GAME_STATE = STATE_PLAYING;
-            break;
-        } else if (ch == 'q' || ch == 'Q') {
-            GAME_STATE = STATE_EXIT;
-            break;
-        }
+void menu_logic(int ch) {
+    if (ch == '\n' || ch == KEY_ENTER) {
+        GAME_STATE = STATE_PLAYING;
+    } else if (ch == 'q' || ch == 'Q') {
+        GAME_STATE = STATE_EXIT;
     }
+
 }
 
 void manage_state(UserAction_t action) {
     Shape_t temp = current_shape;
+
     switch (action)
     {
       case Start:

@@ -80,7 +80,19 @@ int main() {
             for (int x = 0; x < GAME_AREA_WIDTH; x++)
                 for (int y = 0; y < GAME_AREA_HEIGHT; y++)
                     GAME_AREA[x][y] = 0;
-            show_menu();
+            clear();
+            mvprintw(5, 5, "Tetris");
+            mvprintw(7, 5, "Press ENTER to Play");
+            mvprintw(8, 5, "Press Q to Exit");
+            refresh();
+            int menu_ch = ERR;
+            nodelay(stdscr, FALSE);
+            while (1) {
+                menu_ch = getch();
+                if (menu_ch == 'q' || menu_ch == 'Q' || menu_ch == '\n' || menu_ch == KEY_ENTER) break;
+            }
+            nodelay(stdscr, TRUE);
+            menu_logic(menu_ch);
             if (GAME_STATE == STATE_EXIT) break;
             manage_state(Start);
         }
