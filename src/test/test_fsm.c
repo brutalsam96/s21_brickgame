@@ -1,6 +1,8 @@
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
+#include <time.h>
+#include <unistd.h>
 
 #include "../brick_game/tetris/constants.h"
 #include "../brick_game/tetris/fsm.h"
@@ -21,6 +23,83 @@ START_TEST(test_rotate_shape_basic) {
   ck_assert_int_eq(shape.max_shape[1][1], 0);
   ck_assert_int_eq(shape.max_shape[2][0], 1);
   ck_assert_int_eq(shape.max_shape[2][1], 0);
+}
+END_TEST
+
+static void make_unique_path(char *buf, size_t size) {
+  int pid = getpid();
+  snprintf(buf, size, "/tmp/tetris_score_%d_%ld.txt", pid, (long)time(NULL));
+}
+
+START_TEST(test_high_score_load_missing_file_sets_zero) {
+  char path[256];
+  make_unique_path(path, sizeof(path));
+  remove(path);
+  setenv("TETRIS_SCORE_FILE", path, 1);
+  high_score = 1234;
+  load_high_score();
+  ck_assert_int_eq(high_score, 0);
+}
+END_TEST
+
+START_TEST(test_high_score_save_and_load_roundtrip) {
+  char path[256];
+  make_unique_path(path, sizeof(path));
+  remove(path);
+  setenv("TETRIS_SCORE_FILE", path, 1);
+  high_score = 777;
+  save_high_score();
+  high_score = 0;
+  load_high_score();
+  ck_assert_int_eq(high_score, 777);
+  remove(path);
+}
+END_TEST
+
+START_TEST(test_high_score_updates_during_lock) {
+  char path[256];
+  make_unique_path(path, sizeof(path));
+  remove(path);
+  setenv("TETRIS_SCORE_FILE", path, 1);
+  reset_game_area();
+  score = 0;
+  high_score = 0;
+  for (int x = 4; x < GAME_AREA_WIDTH; x++) GAME_AREA[x][0] = 1;
+  current_shape = (Shape_t){
+      .x = 0,
+      .y = 0,
+      .color = 1,
+      .max_shape = {{1, 1, 1, 1}, {0, 0, 0, 0}, {0, 0, 0, 0}, {0, 0, 0, 0}}};
+  lock_tetromino();
+  ck_assert_int_ge(score, 100);
+  ck_assert_int_eq(high_score, score);
+  int persisted = -1;
+  FILE *f = fopen(path, "r");
+  ck_assert_ptr_nonnull(f);
+  ck_assert_int_eq(fscanf(f, "%d", &persisted), 1);
+  fclose(f);
+  ck_assert_int_eq(persisted, high_score);
+  remove(path);
+}
+END_TEST
+
+START_TEST(test_level_recalculation_and_cap) {
+  score = 0;
+  level = 1;
+  recalc_level();
+  ck_assert_int_eq(level, 1);
+  score = 599;
+  recalc_level();
+  ck_assert_int_eq(level, 1);
+  score = 600;
+  recalc_level();
+  ck_assert_int_eq(level, 2);
+  score = 5400;
+  recalc_level();
+  ck_assert_int_eq(level, 10);
+  score = 100000;
+  recalc_level();
+  ck_assert_int_eq(level, 10);
 }
 END_TEST
 
@@ -131,6 +210,8 @@ END_TEST
 START_TEST(test_manage_down_moves) {
   reset_game_area();
   GAME_STATE = STATE_PLAYING;
+  score = 0;
+  level = 1;
   current_shape = (Shape_t){
       .x = 0,
       .y = 0,
@@ -200,6 +281,13 @@ Suite *fsm_suite(void) {
   tcase_add_test(tc_core, test_pause_toggle_and_terminate);
   tcase_add_test(tc_core, test_menu_enter);
   tcase_add_test(tc_core, test_menu_exit);
+  // Level progression checks
+  tcase_add_loop_test(tc_core, test_manage_down_moves, 0, 1);
+  tcase_add_test(tc_core, test_high_score_load_missing_file_sets_zero);
+  tcase_add_test(tc_core, test_high_score_save_and_load_roundtrip);
+  tcase_add_test(tc_core, test_high_score_updates_during_lock);
+  tcase_add_test(tc_core, test_level_recalculation_and_cap);
+  tcase_add_loop_test(tc_core, test_clear_full_lines_single, 0, 1);
   suite_add_tcase(s, tc_core);
   return s;
 }

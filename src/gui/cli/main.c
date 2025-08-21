@@ -46,12 +46,14 @@ void draw_info_field() {
   int x0 = GAME_AREA_WIDTH + 4;
   if (GAME_STATE == STATE_PAUSE) mvprintw(5, x0 - 11, "PAUSED");
   mvprintw(2, x0, "Score: %d", score);
-  mvprintw(4, x0, "Controls:");
-  mvprintw(5, x0, "Left/Right: Arrow");
-  mvprintw(6, x0, "Down: Arrow");
-  mvprintw(7, x0, "Rotate: Up");
-  mvprintw(8, x0, "Quit: q");
-  mvprintw(9, x0, "Pause: p");
+  mvprintw(3, x0, "High:  %d", high_score);
+  mvprintw(4, x0, "Level: %d", level);
+  mvprintw(6, x0, "Controls:");
+  mvprintw(7, x0, "Left/Right: Arrow");
+  mvprintw(8, x0, "Down: Arrow");
+  mvprintw(9, x0, "Rotate: Up");
+  mvprintw(10, x0, "Quit: q");
+  mvprintw(11, x0, "Pause: p");
 }
 
 int main() {
@@ -74,6 +76,7 @@ int main() {
   }
 
   GAME_STATE = STATE_MENU;
+  load_high_score();
 
   while (1) {
     if (GAME_STATE == STATE_MENU) {
@@ -116,9 +119,12 @@ int main() {
       if (GAME_STATE == STATE_MENU) break;
 
       static int tick = 0;
+      // Drop speed scales with level: higher level -> smaller threshold
+      int threshold = 50000 - (level - 1) * 4000;
+      if (threshold < 6000) threshold = 6000;
       if (GAME_STATE == STATE_PLAYING) {
         tick++;
-        if (tick > 13000) {
+        if (tick > threshold) {
           manage_state(Down);
           tick = 0;
         }

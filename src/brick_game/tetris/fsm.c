@@ -2,6 +2,8 @@
 
 Shape_t current_shape;
 GameState_t GAME_STATE;
+int high_score = 0;
+int level = 1;
 
 void rotate_shape(Shape_t *shape) {
   int min_row = MAX_SHAPE_SIZE, max_row = -1, min_col = MAX_SHAPE_SIZE,
@@ -46,6 +48,38 @@ void rotate_shape(Shape_t *shape) {
 
 int score = 0;
 
+static const char *get_high_score_path(void) {
+  const char *env = getenv("TETRIS_SCORE_FILE");
+  if (env && *env) return env;
+  return ".tetris_high_score";
+}
+
+void load_high_score(void) {
+  high_score = 0;
+  const char *path = get_high_score_path();
+  FILE *f = fopen(path, "r");
+  if (!f) return;
+  if (fscanf(f, "%d", &high_score) != 1) {
+    high_score = 0;
+  }
+  fclose(f);
+}
+
+void save_high_score(void) {
+  const char *path = get_high_score_path();
+  FILE *f = fopen(path, "w");
+  if (!f) return;
+  fprintf(f, "%d\n", high_score);
+  fclose(f);
+}
+
+void recalc_level(void) {
+  int new_level = score / 300 + 1;
+  if (new_level < 1) new_level = 1;
+  if (new_level > 10) new_level = 10;
+  level = new_level;
+}
+
 int clear_full_lines() {
   int lines_cleared = 0;
   for (int y = 0; y < GAME_AREA_HEIGHT; y++) {
@@ -84,7 +118,19 @@ void lock_tetromino() {
     }
   }
   int lines = clear_full_lines();
-  score += lines * 100;
+  if (lines == 1)
+    score += 100;
+  else if (lines == 2)
+    score += 300;
+  else if (lines == 3)
+    score += 700;
+  else if (lines >= 4)
+    score += 1500;
+  recalc_level();
+  if (score > high_score) {
+    high_score = score;
+    save_high_score();
+  }
 }
 
 void spawn_new_tetromino() {
@@ -108,6 +154,8 @@ void manage_state(UserAction_t action) {
     case Start:
       spawn_new_tetromino();
       GAME_STATE = STATE_PLAYING;
+      level = 1;
+      recalc_level();
       break;
     case Pause:
       if (GAME_STATE == STATE_PLAYING) {

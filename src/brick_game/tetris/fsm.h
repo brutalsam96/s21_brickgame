@@ -32,6 +32,8 @@ typedef enum {
 // Externs for global variables
 extern Shape_t current_shape;
 extern int score;
+extern int high_score;
+extern int level;
 extern GameState_t GAME_STATE;
 
 // Macros
@@ -45,5 +47,8 @@ void spawn_new_tetromino();
 bool check_collision(Shape_t shape);
 int clear_full_lines();
 void menu_logic(int ch);
+void load_high_score(void);
+void save_high_score(void);
+void recalc_level(void);
 
 #endif

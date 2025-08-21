@@ -89,7 +89,7 @@ $(TEST_FSM): $(TEST_DIR)/test_fsm.c $(GAME_OBJS) | $(BUILD_DIR)
 $(TEST_TETROMINO): $(TEST_DIR)/test_tetromino.c $(BUILD_DIR)/tetromino.o | $(BUILD_DIR)
 	$(CC) $(CFLAGS) $(CHECK_CFLAGS) $^ -o $@ $(CHECK_LIBS) $(LDFLAGS)
 
-test: $(TEST_FSM) $(TEST_TETROMINO)
+test: clean $(TEST_FSM) $(TEST_TETROMINO)
 	$(TEST_FSM)
 	$(TEST_TETROMINO)
 

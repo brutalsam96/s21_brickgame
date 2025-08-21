@@ -27,13 +27,11 @@ START_TEST(test_shape_color_range) {
 END_TEST
 
 START_TEST(test_I_shape_layout) {
-  // I: first row all 1s
   for (int c = 0; c < 4; c++) ck_assert_int_eq(FIGURES[0].max_shape[0][c], 1);
 }
 END_TEST
 
 START_TEST(test_O_shape_layout) {
-  // O: 2x2 block top-left
   ck_assert_int_eq(FIGURES[1].max_shape[0][0], 1);
   ck_assert_int_eq(FIGURES[1].max_shape[0][1], 1);
   ck_assert_int_eq(FIGURES[1].max_shape[1][0], 1);
