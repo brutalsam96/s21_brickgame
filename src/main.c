@@ -18,7 +18,9 @@ void draw_game_field() {
     for (int y = 0; y < GAME_AREA_HEIGHT; y++) {
         for (int x = 0; x < GAME_AREA_WIDTH; x++) {
             if (GAME_AREA[x][y]) {
+                attron(COLOR_PAIR(GAME_AREA[x][y]));
                 mvaddch(y + 1, x + 1, '#');
+                attroff(COLOR_PAIR(GAME_AREA[x][y]));
             } else {
                 mvaddch(y + 1, x + 1, ' ');
             }
@@ -30,7 +32,9 @@ void draw_game_field() {
                 int x = current_shape.x + j;
                 int y = current_shape.y + i;
                 if (x >= 0 && x < GAME_AREA_WIDTH && y >= 0 && y < GAME_AREA_HEIGHT) {
+                    attron(COLOR_PAIR(current_shape.color));
                     mvaddch(y + 1, x + 1, '@');
+                    attroff(COLOR_PAIR(current_shape.color));
                 }
             }
         }
@@ -57,6 +61,16 @@ int main() {
     keypad(stdscr, TRUE);
     nodelay(stdscr, TRUE);
     curs_set(0);
+    if (has_colors()) {
+        start_color();
+        init_pair(1, COLOR_CYAN, COLOR_BLACK);
+        init_pair(2, COLOR_YELLOW, COLOR_BLACK);
+        init_pair(3, COLOR_MAGENTA, COLOR_BLACK);
+        init_pair(4, COLOR_GREEN, COLOR_BLACK);
+        init_pair(5, COLOR_RED, COLOR_BLACK);
+        init_pair(6, COLOR_BLUE, COLOR_BLACK);
+        init_pair(7, COLOR_WHITE, COLOR_BLACK);
+    }
 
     GAME_STATE = STATE_MENU;
 
