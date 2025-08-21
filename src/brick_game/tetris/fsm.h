@@ -1,13 +1,12 @@
 #ifndef FSM_
 #define FSM_
 
-#include <stdbool.h>
-#include "constants.h"
-#include "tetromino.h"
-#include <stdlib.h>
 #include <ncurses.h>
 #include <stdbool.h>
+#include <stdlib.h>
 
+#include "constants.h"
+#include "tetromino.h"
 
 // User actions
 typedef enum {
@@ -48,4 +47,3 @@ int clear_full_lines();
 void menu_logic(int ch);
 
 #endif
-

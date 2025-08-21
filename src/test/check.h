@@ -6,4 +6,4 @@
 Suite *fsm_suite(void);
 Suite *tetromino_suite(void);
 
-#endif // CHECK_TESTS_H
+#endif  // CHECK_TESTS_H

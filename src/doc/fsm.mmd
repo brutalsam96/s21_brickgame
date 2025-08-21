@@ -1,0 +1,10 @@
+graph TD
+  START(("Start")) --> A["Menu"]
+  A -->|"Enter / KEY_ENTER"| B["Playing"]
+  A -->|"Q / q"| E["Exit"]
+  B -->|"p"| C["Pause"]
+  C -->|"p"| B
+  B -->|"q"| E
+  C -->|"q"| E
+  B -->|"Lock tetromino then spawn collides"| D["GameOver"]
+  D -->|"Any key (ack)"| E

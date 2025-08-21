@@ -1,4 +1,5 @@
 #include "tetromino.h"
+
 #include "constants.h"
 
 int GAME_AREA[GAME_AREA_WIDTH][GAME_AREA_HEIGHT] = {0};
@@ -38,6 +39,4 @@ Shape_t FIGURES[7] = {
     {.x = 4,
      .y = 0,
      .color = 7,
-     .max_shape = {{0, 0, 1, 0}, {1, 1, 1, 0}, {0, 0, 0, 0}, {0, 0, 0, 0}}}
-};
-
+     .max_shape = {{0, 0, 1, 0}, {1, 1, 1, 0}, {0, 0, 0, 0}, {0, 0, 0, 0}}}};

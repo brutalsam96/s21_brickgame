@@ -11,4 +11,3 @@ extern Shape_t FIGURES[7];
 extern int GAME_AREA[GAME_AREA_WIDTH][GAME_AREA_HEIGHT];
 
 #endif
-

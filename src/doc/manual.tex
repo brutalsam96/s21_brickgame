@@ -1,0 +1,64 @@
+\documentclass{article}
+\usepackage[margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\title{Brick Game Tetris - CLI Manual}
+\author{C7 BrickGame}
+\date{\today}
+
+\begin{document}
+\maketitle
+
+\section{Overview}
+This program is a simple Tetris clone with an ncurses-based CLI interface.\newline
+Library (game logic) lives in \texttt{src/brick\_game/tetris}.\newline
+CLI interface (entry point) is in \texttt{src/gui/cli/main.c}.
+
+\section{Build}
+From the \texttt{src} directory:
+\begin{verbatim}
+make
+\end{verbatim}
+This produces \texttt{build/libgame.a} and the executable \texttt{build/game\_ui}.
+
+\section{Run}
+After building:
+\begin{verbatim}
+./build/game_ui
+\end{verbatim}
+
+\section{Install/Uninstall}
+Install to a bin directory (defaults to \texttt{~/bin} or \texttt{/usr/local/bin}):
+\begin{verbatim}
+make install [PREFIX=/custom/prefix] [INSTALL_NAME=tetris]
+\end{verbatim}
+Uninstall:
+\begin{verbatim}
+make uninstall [PREFIX=/custom/prefix] [INSTALL_NAME=tetris]
+\end{verbatim}
+
+\section{Tests}
+Run unit tests (Check framework):
+\begin{verbatim}
+make test
+\end{verbatim}
+
+\section{Coverage}
+Generate an HTML coverage report:
+\begin{verbatim}
+make gcov_report
+\end{verbatim}
+The report will be placed under \texttt{build/coverage}.
+
+\section{GNU Make Targets}
+\begin{itemize}
+  \item \textbf{all}: build library and CLI
+  \item \textbf{install}/\textbf{uninstall}: install or remove the CLI binary
+  \item \textbf{clean}: remove build artifacts
+  \item \textbf{dvi}: build this manual as a DVI (requires \texttt{latex})
+  \item \textbf{dist}: create a source archive under \texttt{build/dist}
+  \item \textbf{test}: run unit tests
+  \item \textbf{gcov\_report}: build tests with coverage and generate HTML report
+\end{itemize}
+
+\end{document}
+
