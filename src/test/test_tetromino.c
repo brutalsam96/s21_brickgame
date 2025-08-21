@@ -1,8 +1,8 @@
 #include <stdio.h>
 #include <stdlib.h>
 #include "./check.h"
-#include "../inc/constants.h"
-#include "../inc/tetromino.h"
+#include "../brick_game/tetris/constants.h"
+#include "../brick_game/tetris/tetromino.h"
 
 START_TEST(test_figures_init) {
     for (int i = 0; i < 7; i++) {

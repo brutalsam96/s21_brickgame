@@ -1,7 +1,7 @@
 #include <ncurses.h>
 #include <stdlib.h>
-#include "inc/constants.h"
-#include "inc/fsm.h"
+#include "brick_game/tetris/constants.h"
+#include "brick_game/tetris/fsm.h"
 #include <time.h>
 
 #define INFO_WIDTH 20
@@ -127,3 +127,4 @@ int main() {
     endwin();
     return 0;
 }
+

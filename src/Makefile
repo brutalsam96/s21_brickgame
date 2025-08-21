@@ -1,9 +1,9 @@
 CC = gcc
-CFLAGS = -Wall -I././inc
+CFLAGS = -Wall -I./ -I./brick_game/tetris
 LDFLAGS = -lncurses
 BUILD_DIR = build
-SRC_DIR = ./source
-INC_DIR = ./inc
+SRC_DIR = ./brick_game/tetris
+INC_DIR = ./brick_game/tetris
 TEST_DIR = ./test
 
 GAME_OBJS = $(BUILD_DIR)/fsm.o $(BUILD_DIR)/tetromino.o
@@ -41,7 +41,7 @@ $(BUILD_DIR)/tetromino.o: $(SRC_DIR)/tetromino.c | $(BUILD_DIR)
 $(LIB): $(GAME_OBJS)
 	ar rcs $@ $^
 
-$(UI): ./main.c $(LIB)
+$(UI): ./gui/cli/main.c $(LIB)
 	$(CC) $(CFLAGS) $< -L$(BUILD_DIR) -lgame -o $@ $(LDFLAGS)
 
 # Tests

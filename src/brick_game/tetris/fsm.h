@@ -48,3 +48,4 @@ int clear_full_lines();
 void menu_logic(int ch);
 
 #endif
+

@@ -1,4 +1,4 @@
-#include "../inc/fsm.h"
+#include "fsm.h"
 
 
 Shape_t current_shape;
@@ -189,3 +189,4 @@ bool check_collision(Shape_t shape) {
 
         
     
+

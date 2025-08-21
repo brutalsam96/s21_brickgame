@@ -2,8 +2,8 @@
 #include <stdlib.h>
 #include <string.h>
 #include "./check.h"
-#include "../inc/fsm.h"
-#include "../inc/constants.h"
+#include "../brick_game/tetris/fsm.h"
+#include "../brick_game/tetris/constants.h"
 
 static void reset_game_area(void) {
     for (int x = 0; x < GAME_AREA_WIDTH; x++)
