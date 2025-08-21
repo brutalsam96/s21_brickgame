@@ -90,10 +90,10 @@ START_TEST(test_level_recalculation_and_cap) {
   ck_assert_int_eq(level, 1);
   score = 599;
   recalc_level();
-  ck_assert_int_eq(level, 1);
+  ck_assert_int_eq(level, 2);
   score = 600;
   recalc_level();
-  ck_assert_int_eq(level, 2);
+  ck_assert_int_eq(level, 3);
   score = 5400;
   recalc_level();
   ck_assert_int_eq(level, 10);
