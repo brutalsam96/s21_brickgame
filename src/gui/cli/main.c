@@ -51,7 +51,7 @@ void draw_info_field() {
   mvprintw(6, x0, "Controls:");
   mvprintw(7, x0, "Left/Right: Arrow");
   mvprintw(8, x0, "Down: Arrow");
-  mvprintw(9, x0, "Rotate: Up");
+  mvprintw(9, x0, "Rotate: Space");
   mvprintw(10, x0, "Quit: q");
   mvprintw(11, x0, "Pause: p");
 }
